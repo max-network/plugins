@@ -5,10 +5,10 @@ description: >-
   turns on a statute, regulation, provision, procedure, or court decision: what a rule
   requires, whether something is lawful, which deadline applies, how a court has ruled,
   what a contract clause is worth, or how the same question is answered in two
-  jurisdictions. Covers Austrian, German, EU, Schengen cross-border, US federal and US
-  state law, including regional codes. Identify the jurisdiction, then use the `legal`
-  MCP server to ground every statement in the provision text it returns. For a patient
-  fighting a healthcare decision, use the patient-rights-advocate skill instead.
+  jurisdictions. Covers US federal and state law, EU and Schengen law, and national and
+  regional law across Europe and beyond; the server lists the jurisdictions it covers.
+  Identify the jurisdiction, then use the `legal`
+  MCP server to ground every statement in the provision text it returns.
 ---
 
 # Legal research
@@ -17,12 +17,12 @@ Answer legal questions from primary law, not from recollection. The value here i
 every sentence you produce can be traced to a provision or a decision that the tools
 returned, quoted accurately, and cited precisely enough for someone to check.
 
-## Connect the `legal` MCP server, then sign in
+## The `legal` MCP server
 
-This skill is backed by the **`legal`** MCP server (legal.maxhealth.tech). Connect it and
-sign in on first use. On connection it advertises which jurisdictions it currently covers
-and how to research them, and that list adapts to the user's plan. Follow what it says
-rather than assuming coverage.
+This skill uses the **`legal`** MCP server that ships with this plugin: a hosted, read-only
+service at https://legal.maxhealth.tech/mcp, operated by Max Health Inc. Nothing is downloaded
+or installed. The user signs in on first use. When it connects, it lists the jurisdictions available on the
+user's account; choose from that list rather than assuming coverage.
 
 ## The one rule that matters most
 

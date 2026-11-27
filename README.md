@@ -55,3 +55,17 @@ before you push.
 
 A private marketplace references these folders via `git-subdir`, so treat a folder name as part
 of its public address and do not rename one casually.
+
+## OpenAI plugin directory
+
+ChatGPT and Codex share one public plugin directory, which takes a ZIP upload. Build it from a
+plugin folder:
+
+```bash
+python scripts/package_openai.py legal     # -> dist/legal-research-<version>.zip
+```
+
+The script checks the plugin against the directory's final-submission rules first and writes
+nothing if one fails. Bump `version` in `.codex-plugin/plugin.json` before each new upload; MCP
+server changes need no new ZIP. Test cases and the demo video URL live in the manifest's
+`extensions["com.openai"].review` block; reviewer credentials are entered in the portal only.

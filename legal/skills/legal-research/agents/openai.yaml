@@ -1,0 +1,11 @@
+interface:
+  display_name: "Legal Research"
+  short_description: "Answers from primary law"
+  default_prompt: "Find court decisions applying 42 U.S.C. § 1395dd"
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "legal"
+      description: "Primary-law research tools on the hosted Legal MCP server"
+      transport: "streamable_http"
+      url: "https://legal.maxhealth.tech/mcp"
