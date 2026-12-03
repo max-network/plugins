@@ -17,7 +17,7 @@
     "category": "Developer Tools",
     "websiteURL": "https://dry.codes",
     "brandColor": "#3fb950",
-    "composerIcon": "./assets/icon.png",
+    "composerIcon": "./.claude-plugin/icon.png",
     "logo": "./assets/logo.png"
   }
 }

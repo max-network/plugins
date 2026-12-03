@@ -28,6 +28,6 @@
     "category": "Productivity",
     "websiteURL": "https://scribe.maxhealth.tech",
     "brandColor": "#1f6f5c",
-    "composerIcon": "./assets/icon.png"
+    "composerIcon": "./.claude-plugin/icon.png"
   }
 }

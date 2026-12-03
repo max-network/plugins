@@ -17,6 +17,6 @@
     "category": "Productivity",
     "websiteURL": "https://drypdf.com",
     "brandColor": "#c0392b",
-    "composerIcon": "./assets/icon.png"
+    "composerIcon": "./.claude-plugin/icon.png"
   }
 }
