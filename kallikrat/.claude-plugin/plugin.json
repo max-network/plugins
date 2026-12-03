@@ -8,7 +8,7 @@
   "homepage": "https://kallikrat.com",
   "repository": "https://github.com/max-network/plugins",
   "license": "UNLICENSED",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://kallikrat.com/privacy",
   "supportUrl": "https://github.com/max-network/plugins/issues",
   "documentationUrl": "https://kallikrat.com/docs",

@@ -17,6 +17,6 @@
     "category": "Productivity",
     "websiteURL": "https://kallikrat.com",
     "brandColor": "#1f4e8c",
-    "composerIcon": "./assets/icon.png"
+    "composerIcon": "./.claude-plugin/icon.png"
   }
 }

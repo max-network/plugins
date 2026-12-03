@@ -61,7 +61,7 @@ Any other MCP client:
 
 ```
 chess/
-├── .claude-plugin/plugin.json   Claude Code manifest
+├── .claude-plugin/              Claude Code manifest and icon
 ├── .codex-plugin/plugin.json    Codex manifest
 ├── .mcp.json                    Claude Code MCP config
 ├── .mcp.codex.json              Codex MCP config

@@ -17,6 +17,6 @@
     "category": "Productivity",
     "websiteURL": "https://legal.maxhealth.tech",
     "brandColor": "#1a56db",
-    "composerIcon": "./assets/icon.png"
+    "composerIcon": "./.claude-plugin/icon.png"
   }
 }
