@@ -1,8 +1,17 @@
 {
   "mcpServers": {
     "legal": {
-      "type": "http",
-      "url": "https://legal.maxhealth.tech/mcp"
+      "url": "https://legal.maxhealth.tech/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
     }
   }
 }

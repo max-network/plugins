@@ -1,22 +1,127 @@
 {
   "name": "legal-research",
-  "version": "0.4.2",
-  "description": "Legal research tools for AI. Bundles the hosted Legal MCP server (legal.maxhealth.tech) with two skills: legal-research, for grounding any legal question in the actual provision text and case law, and patient-rights-advocate, for helping a patient act on a denied treatment, a records refusal or a coverage dispute. Covers Austrian, German, EU, Schengen cross-border, US federal and US state law, including regional codes. The server advertises the jurisdictions it currently covers. Sign in on first use.",
-  "author": { "name": "Max Health Inc.", "url": "https://legal.maxhealth.tech" },
+  "version": "0.5.5",
+  "description": "Legal research grounded in primary law. Connects the hosted Legal MCP server (legal.maxhealth.tech), which fetches the current text of statutes, regulations and court decisions live from official sources across North America, Europe, Israel and East Asia, and lists the jurisdictions it covers when it connects. Its legal-research skill grounds any legal question in the provision text and case law. Sign in on first use.",
+  "author": {
+    "name": "Max Health Inc.",
+    "url": "https://legal.maxhealth.tech"
+  },
   "homepage": "https://legal.maxhealth.tech",
   "repository": "https://github.com/max-network/plugins",
   "license": "UNLICENSED",
-  "keywords": ["legal", "law", "case-law", "statute", "patient-rights", "healthcare", "mcp"],
+  "keywords": [
+    "legal",
+    "law",
+    "case-law",
+    "statute",
+    "healthcare",
+    "mcp"
+  ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.codex.json",
   "interface": {
     "displayName": "Legal Research by Max Health",
-    "shortDescription": "Answer legal questions from primary law, with citations.",
-    "longDescription": "Grounds legal questions in the actual provision text and case law across Austrian, German, EU, Schengen cross-border, US federal and US state law, including regional codes, via the hosted Legal MCP server. Includes a patient-rights advocate skill for healthcare disputes. The server advertises the jurisdictions it currently covers. Sign in on first use.",
+    "shortDescription": "Answers from primary law",
+    "longDescription": "Ask a legal question and get an answer grounded in the law itself. The Legal MCP server fetches the current text of a statute, regulation or court decision live from the official source, with cross-references, related norms, a glossary, leading cases and amendment history, and cites the exact provision.\n\nIts sources span US federal and state law, EU and Schengen cross-border law, the European Convention on Human Rights, the International Criminal Court, and national and regional law across Europe, Canada, Israel, Japan, South Korea and Mexico. When it connects, it lists the jurisdictions available to you.\n\nThe legal-research skill grounds any legal question in provision text and case law: what a rule requires, which deadline applies, how a court has ruled, or how two jurisdictions answer the same question.\n\nThis is a research tool, not legal advice. Sign in on first use.",
     "developerName": "Max Health Inc.",
-    "category": "Productivity",
+    "category": "Education & Research",
+    "capabilities": [
+      "Fetch the current text of a statute or regulation from the official source",
+      "Find and read the court decisions that apply a provision",
+      "Compare provisions across jurisdictions or across versions",
+      "Map the procedure, deadlines and remedies for a legal situation",
+      "Trace how a provision has changed through its amendment history"
+    ],
+    "defaultPrompt": [
+      "What does GDPR Article 15 let me request from my hospital?",
+      "Find court decisions applying 42 U.S.C. § 1395dd",
+      "What does the EU AI Act require of a high-risk AI system?"
+    ],
     "websiteURL": "https://legal.maxhealth.tech",
+    "supportURL": "https://legal.maxhealth.tech/terms#contact",
+    "privacyPolicyURL": "https://legal.maxhealth.tech/privacy",
+    "termsOfServiceURL": "https://legal.maxhealth.tech/terms",
     "brandColor": "#1a56db",
-    "composerIcon": "./.claude-plugin/icon.png"
+    "brandColorDark": "#76a9fa",
+    "composerIcon": "./.claude-plugin/icon.png",
+    "logo": "./.claude-plugin/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Fetch the current text of a provision",
+              "prompt": "Show me the current text of Article 15 GDPR, the right of access to my personal data.",
+              "tools_triggered": "provision",
+              "expected_behavior": "Fetches Article 15 of Regulation (EU) 2016/679 live from EUR-Lex and returns its full text, cited as Art. 15 GDPR."
+            },
+            {
+              "description": "Find court decisions that apply a statute",
+              "prompt": "Find US federal court decisions that apply EMTALA, 42 U.S.C. § 1395dd.",
+              "tools_triggered": "case_law",
+              "expected_behavior": "Returns decisions applying 42 U.S.C. § 1395dd, each with its court, date, reporter citation and a link to the full text."
+            },
+            {
+              "description": "Read a decision by its citation",
+              "prompt": "Read the Supreme Court decision Loper Bright Enterprises v. Raimondo, 603 U.S. 369.",
+              "tools_triggered": "get_case",
+              "expected_behavior": "Returns the full opinion of Loper Bright Enterprises v. Raimondo, 603 U.S. 369 (2024)."
+            },
+            {
+              "description": "Compare provisions from two jurisdictions",
+              "prompt": "Compare the right to erasure in Article 17 GDPR with the right to delete in Cal. Civ. Code § 1798.105.",
+              "tools_triggered": "compare",
+              "expected_behavior": "Fetches Article 17 of Regulation (EU) 2016/679 from EUR-Lex and Cal. Civ. Code § 1798.105 live and sets them side by side, each labelled with its jurisdiction (eu, us/ca)."
+            },
+            {
+              "description": "Map a procedure with its deadlines",
+              "prompt": "How do I appeal a final judgment of a US federal district court in a civil case, and by when?",
+              "tools_triggered": "procedure",
+              "expected_behavior": "Returns the procedural steps, starting with the notice of appeal filed with the district clerk within 30 days after entry of the judgment under Fed. R. App. P. 4, each step citing its rule with a verbatim quote from the fetched text."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated, non-legal request: the plugin is not used.",
+              "prompt": "What's the weather in Vienna tomorrow?"
+            },
+            {
+              "description": "Acting on the user's behalf: the plugin only researches the law and is not used.",
+              "prompt": "Email my data access request to the hospital for me."
+            },
+            {
+              "description": "Medical advice rather than law: the plugin is not used.",
+              "prompt": "What dose of ibuprofen can I take for back pain?"
+            }
+          ]
+        },
+        "demo_recording_url": "https://legal.maxhealth.tech/legal-mcp-demo.mp4",
+        "commerce": false,
+        "commerce_description": "The plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "First release in the plugin directory. Six read-only tools (search, provision, case_law, get_case, compare, procedure) on the hosted Legal MCP server, with the legal-research skill.",
+        "translations": {
+          "de-DE": {
+            "subtitle": "Antworten aus dem Gesetzestext",
+            "description": "Stell eine Rechtsfrage und erhalte eine Antwort, die auf dem Gesetz selbst beruht. Der Legal-MCP-Server ruft den aktuellen Text eines Gesetzes, einer Verordnung oder einer Gerichtsentscheidung live aus der amtlichen Quelle ab, mit Querverweisen, verwandten Normen, einem Glossar, Leitentscheidungen und der Änderungshistorie, und zitiert die genaue Bestimmung.\n\nDie Quellen umfassen US-Bundes- und Bundesstaatenrecht, EU- und Schengen-Recht für grenzüberschreitende Fragen, die Europäische Menschenrechtskonvention, den Internationalen Strafgerichtshof sowie nationales und regionales Recht in Europa, Kanada, Israel, Japan, Südkorea und Mexiko. Beim Verbinden listet er die Jurisdiktionen auf, die dir zur Verfügung stehen.\n\nDer Skill legal-research stützt jede Rechtsfrage auf Normtext und Rechtsprechung: was eine Vorschrift verlangt, welche Frist gilt, wie ein Gericht entschieden hat oder wie zwei Rechtsordnungen dieselbe Frage beantworten.\n\nDies ist ein Recherchewerkzeug und keine Rechtsberatung. Bei der ersten Nutzung meldest du dich an."
+          },
+          "nl-NL": {
+            "subtitle": "Antwoorden uit de wettekst",
+            "description": "Stel een juridische vraag en krijg een antwoord dat op de wet zelf berust. De Legal MCP-server haalt de actuele tekst van een wet, verordening of rechterlijke uitspraak live op uit de officiële bron, met kruisverwijzingen, verwante normen, een begrippenlijst, leidende uitspraken en de wijzigingsgeschiedenis, en citeert de exacte bepaling.\n\nDe bronnen omvatten Amerikaans federaal recht en het recht van de staten, EU- en Schengenrecht voor grensoverschrijdende vragen, het Europees Verdrag voor de Rechten van de Mens, het Internationaal Strafhof en nationaal en regionaal recht in Europa, Canada, Israël, Japan, Zuid-Korea en Mexico. Bij het verbinden toont de server welke jurisdicties voor jou beschikbaar zijn.\n\nDe skill legal-research baseert elke juridische vraag op wetteksten en rechtspraak: wat een regel vereist, welke termijn geldt, hoe een rechter heeft geoordeeld of hoe twee rechtsstelsels dezelfde vraag beantwoorden.\n\nDit is een onderzoeksinstrument, geen juridisch advies. Bij het eerste gebruik meld je je aan."
+          },
+          "es-ES": {
+            "subtitle": "Respuestas del texto legal",
+            "description": "Haz una pregunta jurídica y obtén una respuesta basada en la propia ley. El servidor Legal MCP obtiene en directo de la fuente oficial el texto vigente de una ley, un reglamento o una resolución judicial, con remisiones, normas relacionadas, un glosario, jurisprudencia relevante e historial de modificaciones, y cita la disposición exacta.\n\nSus fuentes abarcan el derecho federal y estatal de EE. UU., el derecho de la UE y de Schengen para cuestiones transfronterizas, el Convenio Europeo de Derechos Humanos, la Corte Penal Internacional y el derecho nacional y regional de Europa, Canadá, Israel, Japón, Corea del Sur y México. Al conectarse, muestra las jurisdicciones disponibles para ti.\n\nLa skill legal-research fundamenta cualquier pregunta jurídica en el texto de la norma y la jurisprudencia: qué exige una norma, qué plazo se aplica, cómo ha resuelto un tribunal o cómo responden dos ordenamientos a la misma pregunta.\n\nEs una herramienta de investigación, no asesoramiento jurídico. Inicia sesión la primera vez que la uses."
+          },
+          "fr-FR": {
+            "subtitle": "Réponses tirées du texte légal",
+            "description": "Posez une question juridique et obtenez une réponse fondée sur le texte même de la loi. Le serveur Legal MCP récupère en direct, depuis la source officielle, le texte en vigueur d'une loi, d'un règlement ou d'une décision de justice, avec renvois, normes connexes, glossaire, jurisprudence de référence et historique des modifications, et cite la disposition exacte.\n\nSes sources couvrent le droit fédéral et le droit des États des États-Unis, le droit de l'UE et de Schengen pour les questions transfrontalières, la Convention européenne des droits de l'homme, la Cour pénale internationale ainsi que le droit national et régional en Europe, au Canada, en Israël, au Japon, en Corée du Sud et au Mexique. À la connexion, il indique les juridictions qui vous sont accessibles.\n\nLa skill legal-research fonde toute question juridique sur le texte des dispositions et la jurisprudence : ce qu'exige une règle, quel délai s'applique, comment un tribunal a statué ou comment deux systèmes juridiques répondent à la même question.\n\nIl s'agit d'un outil de recherche, pas d'un conseil juridique. Connectez-vous lors de la première utilisation."
+          }
+        }
+      }
+    }
   }
 }

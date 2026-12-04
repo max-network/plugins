@@ -10,7 +10,7 @@
     {
       "name": "legal-research",
       "source": "./legal",
-      "description": "Multi-jurisdiction legal research and the AI patient-rights advocate.",
+      "description": "Multi-jurisdiction legal research and the AI patient-rights advocate. General legal information, not professional legal advice.",
       "displayName": "Legal Research by Max Health",
       "category": "Productivity",
       "keywords": [

@@ -3,6 +3,13 @@
 Answers legal questions from primary law, with citations. The plugin bundles the hosted
 Legal MCP server and two skills that tell your agent how to use it.
 
+## Not legal advice
+
+This plugin is a research tool. What it returns is general legal information drawn from
+primary sources. It is not professional legal advice, it does not create a lawyer-client
+relationship, and it does not replace a lawyer licensed in your jurisdiction. Before you
+act on a decision about your own case, talk to a licensed lawyer.
+
 ## What's inside
 
 | Component | Purpose |
