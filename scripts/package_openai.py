@@ -5,8 +5,9 @@
 The ZIP holds the Codex manifest with `mcpServers` pointed at `./.mcp.json` (the name the
 directory requires; the repo keeps the Codex config as `.mcp.codex.json` beside Claude's), the
 skills and the assets the manifest references. The Claude manifest stays out, so the package
-has one manifest. A skill ships here only when it has `agents/openai.yaml`; the others stay
-Claude-only and the build names them. Fails without writing anything when the plugin breaks a final-submission rule:
+has one manifest. A skill ships here only when `openai/<plugin>/skills/<skill>/agents/openai.yaml`
+exists; it is kept outside the plugin folder because the Claude directory refuses `agents/` files
+from unverified organizations. The other skills stay Claude-only and the build names them. Fails without writing anything when the plugin breaks a final-submission rule:
 https://developers.openai.com/plugins/deploy/submission-errors
 """
 
@@ -18,6 +19,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+OVERLAY = ROOT / "openai"
 CATEGORIES = {
     "Productivity", "Creativity", "Developer Tools", "Business & Operations", "Data & Analytics",
     "Communication", "Education & Research", "Security", "Finance", "Healthcare", "Travel",
@@ -58,6 +60,10 @@ def frontmatter(text):
         elif key and line.strip():
             fields[key] = (fields[key] + " " + line.strip()).strip()
     return fields, match.group(2)
+
+
+def openai_yaml(plugin_dir, skill_dir):
+    return OVERLAY / plugin_dir.name / "skills" / skill_dir.name / "agents" / "openai.yaml"
 
 
 def check(plugin_dir, manifest, mcp):
@@ -127,7 +133,7 @@ def check(plugin_dir, manifest, mcp):
     skills, left_out = [], []
     skills_dir = plugin_dir / "skills"
     for skill_dir in sorted(p for p in skills_dir.iterdir() if p.is_dir()) if skills_dir.is_dir() else []:
-        agent = skill_dir / "agents" / "openai.yaml"
+        agent = openai_yaml(plugin_dir, skill_dir)
         if not agent.is_file():
             left_out.append(skill_dir.name)
             continue
@@ -208,19 +214,23 @@ def build(folder):
     entries = {".codex-plugin/plugin.json": json.dumps(packaged, indent=2, ensure_ascii=False) + "\n"}
     if mcp is not None:
         entries[".mcp.json"] = json.dumps(mcp, indent=2, ensure_ascii=False) + "\n"
-    files = [p for skill in skills for p in sorted(skill.rglob("*")) if p.is_file()] + images
+    files = {p.relative_to(plugin_dir).as_posix(): p for skill in skills for p in sorted(skill.rglob("*")) if p.is_file()}
+    files.update({f"skills/{skill.name}/agents/openai.yaml": openai_yaml(plugin_dir, skill) for skill in skills})
+    files.update({p.relative_to(plugin_dir).as_posix(): p for p in images})
 
     out = ROOT / "dist" / f"{manifest['name']}-{manifest['version']}.zip"
     out.parent.mkdir(exist_ok=True)
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as archive:
         for arcname, text in entries.items():
             archive.writestr(zipfile.ZipInfo(arcname, EPOCH), text)
-        for path in dict.fromkeys(files):
-            info = zipfile.ZipInfo(path.relative_to(plugin_dir).as_posix(), EPOCH)
-            archive.writestr(info, path.read_bytes(), zipfile.ZIP_DEFLATED)
+        for arcname, path in files.items():
+            data = path.read_bytes()
+            if path not in images:
+                data = data.replace(b"\r\n", b"\n")
+            archive.writestr(zipfile.ZipInfo(arcname, EPOCH), data, zipfile.ZIP_DEFLATED)
     print(f"{folder}: {out.relative_to(ROOT).as_posix()} ({out.stat().st_size:,} bytes)")
     if left_out:
-        print(f"  left out (no agents/openai.yaml): {', '.join(left_out)}")
+        print(f"  left out (no OpenAI skill metadata): {', '.join(left_out)}")
     return True
 
 
