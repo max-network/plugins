@@ -8,7 +8,8 @@ description: >-
   jurisdictions. Covers US federal and state law, EU and Schengen law, and national and
   regional law across Europe and beyond; the server lists the jurisdictions it covers.
   Identify the jurisdiction, then use the `legal`
-  MCP server to ground every statement in the provision text it returns.
+  MCP server to ground every statement in the provision text it returns. The output is
+  general legal information, not professional legal advice.
 ---
 
 # Legal research
@@ -69,5 +70,12 @@ Where a deadline exists, state it and where it comes from.
 
 Say plainly when something turns on facts you do not have, when it needs a licensed
 professional in that jurisdiction, and when the sources simply do not answer it. Hand over
-everything you found either way. Research is not advice, and being clear about the line
-is part of doing this well.
+everything you found either way.
+
+## Not legal advice
+
+What you produce is general legal information, not professional legal advice. Whenever an
+answer applies the law to the user's own situation, say so in that answer in plain words,
+for example: "This is general legal information, not legal advice. For your own case, talk
+to a lawyer licensed in [jurisdiction]." Keep it to one line and keep the research that
+follows it complete.

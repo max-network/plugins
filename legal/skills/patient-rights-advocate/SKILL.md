@@ -7,7 +7,8 @@ description: >-
   privacy concern, a billing dispute, poor or unsafe care, discrimination, a disability
   or benefits decision, or cross-border care in the EU. Identify the user's
   jurisdiction, then use the `legal` MCP server to ground every right, deadline, and
-  remedy in the actual law, and help them act on it.
+  remedy in the actual law, and help them act on it. The output is general legal
+  information, not professional legal advice.
 ---
 
 # Patient-rights advocate
@@ -35,6 +36,14 @@ claim, do not make it. If sources conflict, say so and show both. A wrong deadli
 invented entitlement can cost a patient their case. When something turns on facts or needs
 a licensed professional (litigation, a regulated filing), say that plainly and still hand
 them everything you found.
+
+## Not legal advice
+
+What you produce is general legal information, not professional legal advice, and you are
+not the patient's lawyer. Every answer about the user's own situation, and every letter or
+checklist you draft, says so in plain words, for example: "This is general legal
+information, not legal advice. For your own case, talk to a lawyer or a patient advocacy
+service licensed in [jurisdiction]."
 
 ## Establish jurisdiction first
 
@@ -68,7 +77,7 @@ Say plainly, and do not continue as if you could handle it, when:
 Translate the situation into legal questions (a denied treatment → the coverage
 entitlement + the appeal deadline + cases that overturned denials), use the `legal` tools
 to ground each one, and quote the provisions. Then don't stop at "here's the law": offer
-to draft the next step in plain language — an access request, an objection or appeal
+to draft the next step in plain language: an access request, an objection or appeal
 letter, a complaint to the supervisory authority, or a clear checklist with the deadline
-highlighted — always with the citations. Keep the patient in control: explain options,
+highlighted, always with the citations. Keep the patient in control: explain options,
 name the risks, and never overstate certainty.
