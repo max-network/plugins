@@ -1,6 +1,6 @@
 {
   "name": "kallikrat",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Your AI drafts the plan. You check it in 2D and 3D. Bundles the kallikrat-planner skill + the hosted Kallikrat MCP server (kallikrat.com) so Codex drafts building plans as real IFC models, from walls and windows to stairs and roofs, from what you say, sketch, photograph or share as a PDF, documents what was built differently on site, and issues revisions as PDF, IFC and BCF. Sign in on first use.",
   "author": { "name": "Maximilian Nussbaumer", "url": "https://kallikrat.com" },
   "homepage": "https://kallikrat.com",
