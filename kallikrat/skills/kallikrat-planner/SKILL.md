@@ -41,8 +41,8 @@ Every tool answers with one sentence plus structured data: rephrase it in the us
    rooms (a point inside the walls), doors and windows (wall, offset, width, height), slabs,
    roofs, stairs, terrain. Chain ops in one batch with `@key`, and use `dry_run` when unsure. A
    batch is all or nothing; each stored batch is a checkpoint.
-3. `describe_plan` to read back GlobalIds, `compare_revisions` to summarise what changed,
-   `plan_history` to undo or restore a checkpoint.
+3. `inspect_plan` to read back GlobalIds (overview, then elements), its `changes` to summarise
+   what changed and its `history` to list checkpoints; `edit_plan` undo or restore steps back.
 4. `show_plan` to show a storey, or `view` 3d for the whole model.
 5. `issue_revision` to issue P01, P02 and so on, then `export` as `pdf` or `ifc`.
 
@@ -55,7 +55,7 @@ Every tool answers with one sentence plus structured data: rephrase it in the us
   never a slab with four walls.
 - A street, driveway, path or ramp is one `add_street` with its profile, added after the
   terrain; never stepped slabs or a reshaped terrain.
-- Refer to elements by the GlobalIds or label ids `describe_plan` returns; the glossary
+- Refer to elements by the GlobalIds or label ids `inspect_plan` returns; the glossary
   resource explains plan abbreviations.
 - **Stored sheets are kept documents, not imports.** Kallikrat never converts a drawing into a
   model; you draw the model from what you read. `add_sheet` and `request_upload` only keep a
@@ -65,21 +65,21 @@ Every tool answers with one sentence plus structured data: rephrase it in the us
 ## Survey the as-built state
 
 1. `list_sheets` to find the plan; `add_sheet` or `request_upload` if the design sheet is not
-   stored yet. `describe_plan` to load rooms, grid lines and tags.
+   stored yet. `inspect_plan` to load rooms, grid lines and tags.
 2. `start_as_built` opens a survey on an issued revision. From then on the plan has two tracks:
    `edit_plan` keeps changing the design draft, `record_deviation` changes the survey.
 3. On site, resolve each place the crew names, then `record_deviation` for what was built
    differently (on a model plan, as ops of what was built) and `confirm_as_planned` for areas
    built as drawn. Notes go in the project's document language, with the crew's words kept as
    the original.
-4. `coverage` lists rooms still unchecked; `review_changes` with the site lead (accept, reject
-   or question), then `deviation_report` to read back the result.
+4. `inspect_plan` `coverage` lists rooms still unchecked; `review_changes` with the site lead
+   (accept, reject or question), then `inspect_plan` `deviations` to read back the result.
 5. Before `issue_revision`, tell the user which rooms are unchecked. It issues the as-built
    revision and carries the design draft over onto it: report the design changes that no
    longer apply. Then `export` as `pdf` or `bcf`. `discard_as_built` closes a survey started
    by mistake.
 
-`describe_plan`, `show_plan` and `plan_history` show the design unless `mode` is `as_built`.
+`inspect_plan` and `show_plan` show the design unless `mode` is `as_built`.
 
 ## Show it, then drive the view
 

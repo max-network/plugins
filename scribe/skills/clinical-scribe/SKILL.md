@@ -20,8 +20,9 @@ and you are not putting it in anyone's record.
 
 ## The one rule that matters most
 
-**Nothing you do here is saved.** `extract_fhir_from_text` and `extract_fhir_from_document`
-return a proposal and stop. No chart is updated, no clinician is notified, nothing persists.
+**Nothing you do here is saved.** You write the FHIR resources from what you heard or read;
+`propose_records` checks them (profile, real codes via `search_codes`, references) and returns
+a proposal and stops; `read_chart` only reads. No chart is updated, no clinician is notified, nothing persists.
 
 So never tell someone their record has been updated, their doctor can now see this, or that
 it has been added to anything. Say what it actually is: a draft, and what they would need to
