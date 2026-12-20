@@ -27,7 +27,7 @@ Most tools search and read your documents. These change your account:
   of other documents to one, `rename_document` renames one, and the group tools file documents
   into groups or take them out.
 - **Switch accounts**: `switch_account` points the connection at another DRYPDF account you
-  belong to, only after you confirm the switch.
+  belong to. It is there only if you allowed it at sign-in, and you confirm each switch.
 
 No tool sends messages, publishes documents or makes a payment.
 
