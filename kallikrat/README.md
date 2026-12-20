@@ -24,6 +24,25 @@ PDFs and photos you upload and the deviations you record go to `kallikrat.com` a
 to your account. Details are in the [privacy policy](https://kallikrat.com/privacy) and the
 [terms](https://kallikrat.com/terms).
 
+## What the tools can do in your name
+
+Most tools draft, read and show plans. These act beyond your own draft:
+
+- **Change access and send email**: `share_project` gives a person access to one project by
+  email or takes it away again. Someone outside your account receives an invitation email.
+- **Publish a revision**: `issue_revision` freezes a plan as its next revision and renders the
+  issued PDF.
+- **Delete**: `edit_plan` can delete elements from the design draft; earlier checkpoints and
+  issued revisions stay available. `discard_as_built` closes an as-built survey without issuing
+  it; its deviations stay on record, marked discarded.
+- **Send feedback**: `submit_feedback` sends the Kallikrat team what you wanted and the tools
+  could not do, only after you agree. Plan content is never sent.
+- **Upload links**: `request_upload` creates a 30-minute link where you or your crew upload plan
+  PDFs and site photos.
+
+No tool makes or takes a payment. Three tools for Kallikrat operators (`get_feedback`,
+`set_feedback_status`, `grant_plan`) exist only for operator accounts.
+
 ## Install
 
 Claude Code:
