@@ -30,6 +30,11 @@ the plugin itself. Your questions and the tool calls they produce go to
 `legal.maxhealth.tech`, which fetches the matching law and case law from the official public
 sources. Details are in the [privacy policy](https://legal.maxhealth.tech/privacy).
 
+## What the tools can do in your name
+
+The research tools only read public legal sources. `submit_feedback` sends a report to the Max
+Health team, only after you agree to send it. No tool deletes, publishes, pays or changes access.
+
 ## Install
 
 Claude Code:

@@ -23,9 +23,11 @@ Most tools search and read your documents. These change your account:
 - **Delete**: `delete_document` permanently deletes one document, its text and its search
   entries, only after you name it and confirm. `delete_group` deletes a group; its documents
   stay in the account.
-- **Upload and change documents**: `upload_pdf` adds documents, `append_pages` adds the pages
-  of other documents to one, `rename_document` renames one, and the group tools file documents
-  into groups or take them out.
+- **Replace a stored file**: `append_pages` adds the pages of other documents to the end of one
+  and replaces its stored file with the combined PDF; a photo document's original image is not
+  kept.
+- **Upload and change documents**: `upload_pdf` adds documents, `rename_document` renames one,
+  and the group tools file documents into groups or take them out.
 - **Switch accounts**: `switch_account` points the connection at another DRYPDF account you
   belong to, only after you confirm the switch.
 
