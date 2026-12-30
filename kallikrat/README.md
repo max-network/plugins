@@ -40,8 +40,7 @@ Most tools draft, read and show plans. These act beyond your own draft:
 - **Upload links**: `request_upload` creates a 30-minute link where you or your crew upload plan
   PDFs and site photos.
 
-No tool makes or takes a payment. Three tools for Kallikrat operators (`get_feedback`,
-`set_feedback_status`, `grant_plan`) exist only for operator accounts.
+No tool makes or takes a payment.
 
 ## Install
 
