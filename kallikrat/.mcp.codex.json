@@ -2,7 +2,20 @@
   "mcpServers": {
     "kallikrat": {
       "type": "http",
-      "url": "https://kallikrat.com/mcp"
+      "url": "https://kallikrat.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://kallikrat.com/oauth/authorize",
+            "tokenUrl": "https://kallikrat.com/oauth/token",
+            "registrationUrl": "https://kallikrat.com/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
     }
   }
 }

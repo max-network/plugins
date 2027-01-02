@@ -92,8 +92,8 @@ with `edit_plan` appear in it by themselves.
 
 - Report what the tools return; do not claim a change, revision or export unless the call
   succeeded.
-- When a tool reports a plan limit or a read-only account, tell the user what it says and point
-  to the account page it links; do not retry.
+- When a tool reports a plan limit or a read-only account, tell the user what it says and give
+  them the link it contains; do not retry.
 - When the user wants something the tools cannot do, say so, offer the closest workaround, and
   ask before sending it to the Kallikrat team with `submit_feedback`.
 

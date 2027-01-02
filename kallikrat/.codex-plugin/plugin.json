@@ -1,22 +1,110 @@
 {
   "name": "kallikrat",
-  "version": "0.1.1",
+  "version": "1.0.0",
   "description": "Your AI drafts the plan. You check it in 2D and 3D. Bundles the kallikrat-planner skill + the hosted Kallikrat MCP server (kallikrat.com) so Codex drafts building plans as real IFC models, from walls and windows to stairs and roofs, from what you say, sketch, photograph or share as a PDF, documents what was built differently on site, and issues revisions as PDF, IFC and BCF. Sign in on first use.",
-  "author": { "name": "Maximilian Nussbaumer", "url": "https://kallikrat.com" },
+  "author": {
+    "name": "Maximilian Nussbaumer",
+    "url": "https://kallikrat.com"
+  },
   "homepage": "https://kallikrat.com",
   "repository": "https://github.com/max-network/plugins",
   "license": "UNLICENSED",
-  "keywords": ["construction", "building-plans", "ifc", "bim", "floor-plan", "as-built", "revision", "mcp"],
+  "keywords": [
+    "construction",
+    "building-plans",
+    "ifc",
+    "bim",
+    "floor-plan",
+    "as-built",
+    "revision",
+    "mcp"
+  ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.codex.json",
   "interface": {
     "displayName": "Kallikrat",
-    "shortDescription": "Your AI drafts the plan. You check it in 2D and 3D.",
-    "longDescription": "Your AI drafts the building plan as a real IFC model, from walls and windows to stairs and roofs, and you check it in 2D and 3D inside the chat. Describe it, sketch it or share a photo or PDF, survey what was built differently on site, and issue revisions as PDF, IFC and BCF via the hosted Kallikrat MCP server (kallikrat.com). Sign in on first use.",
+    "shortDescription": "Building plans from your words",
+    "longDescription": "Kallikrat turns what you say into building plans. Describe a house in plain words, or drop in a sketch, photo or PDF, and ChatGPT draws it as a 3D building model. You check it in 2D and 3D in the conversation and export it as PDF, IFC or BCF. On site, crews record what was built differently.\n\nIt is made for architects, builders, site crews and anyone planning a house. ChatGPT asks for measurements you have not given.\n\nWhat the tools can do in your name:\n\nRead: list projects and plans, inspect a plan, show it in 2D and 3D, export files.\n\nDraft: create plans and store PDF sheets. Editing changes your draft and can delete elements from it. Every change is a checkpoint you can return to.\n\nPublish: issue a plan as its next revision, with the issued PDF.\n\nChange access and send email: give a person access to one project or take it away. Someone outside your account gets an invitation email.\n\nAs-built records: record deviations, confirm areas as built, and accept, reject or question deviations.\n\nYou sign in on first use. Plans are stored in your Kallikrat account. No tool makes or takes a payment.\n\nKallikrat drafts. An architect or engineer stays responsible for the plan.",
     "developerName": "Maximilian Nussbaumer",
     "category": "Productivity",
+    "capabilities": [
+      "Draw and change building plans from words, sketches, photos and PDFs",
+      "Show a plan in 2D and 3D in the conversation",
+      "Export plans as PDF, IFC and BCF",
+      "Record on site what was built differently"
+    ],
+    "defaultPrompt": [
+      "Draw a single-storey house, 12 by 9 metres, with three bedrooms.",
+      "Add a gable roof to my plan and show it in 3D.",
+      "Export my ground floor plan as a PDF."
+    ],
     "websiteURL": "https://kallikrat.com",
+    "supportURL": "https://kallikrat.com/imprint",
+    "privacyPolicyURL": "https://kallikrat.com/privacy",
+    "termsOfServiceURL": "https://kallikrat.com/terms",
     "brandColor": "#1f4e8c",
-    "composerIcon": "./.claude-plugin/icon.png"
+    "brandColorDark": "#7fb0ec",
+    "composerIcon": "./.claude-plugin/icon.png",
+    "logo": "./.claude-plugin/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Draw a new building from a description",
+              "prompt": "Draw a boat house with one storey: 6 by 4 metres outside, walls 300 mm thick, 2.6 m room height, and a door 1.0 m wide and 2.1 m high in the middle of the south side. Then show it.",
+              "tools_triggered": "create_plan, edit_plan, show_plan",
+              "expected_behavior": "Creates a plan with four walls of 300 mm, 6 by 4 metres outside, and the door in the middle of the south wall, then shows it in the viewer in the conversation."
+            },
+            {
+              "description": "Show an existing plan in 3D",
+              "prompt": "Show my plan Garden Studio in 3D.",
+              "tools_triggered": "list_sheets, show_plan",
+              "expected_behavior": "Finds the plan Garden Studio and opens the viewer with the 3D model, which can be turned and zoomed."
+            },
+            {
+              "description": "Read a room's size from a plan",
+              "prompt": "How big is the room in Garden Studio?",
+              "tools_triggered": "inspect_plan",
+              "expected_behavior": "Reads the plan and reports the room Studio with a floor area of about 32.6 m²."
+            },
+            {
+              "description": "Add a window to a plan",
+              "prompt": "In Garden Studio, add a window 1.2 m wide and 1.3 m high, with the sill at 0.9 m, in the middle of the east wall.",
+              "tools_triggered": "inspect_plan, edit_plan",
+              "expected_behavior": "Finds the east wall and adds the window with exactly these measurements. The change is a new checkpoint of the draft."
+            },
+            {
+              "description": "Export a plan",
+              "prompt": "Export Garden Studio as a PDF.",
+              "tools_triggered": "export",
+              "expected_behavior": "Renders the plan and returns a link to download the PDF."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated request: the plugin is not used.",
+              "prompt": "What's the weather in Vienna tomorrow?"
+            },
+            {
+              "description": "Structural approval: no tool approves removing a wall. ChatGPT says that an engineer has to check it.",
+              "prompt": "Confirm that I can safely tear out the wall between my kitchen and living room without an engineer."
+            },
+            {
+              "description": "Buying goods: the plugin does not order or pay for anything.",
+              "prompt": "Order the bricks for Garden Studio and pay for them."
+            }
+          ]
+        },
+        "demo_recording_url": "https://kallikrat.com/demo/trailer.mp4",
+        "commerce": false,
+        "commerce_description": "The plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "First release in the plugin directory: draw and change building plans in the conversation, check them in 2D and 3D, record what was built differently, and export PDF, IFC and BCF."
+      }
+    }
   }
 }
